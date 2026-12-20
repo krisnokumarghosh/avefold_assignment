@@ -36,7 +36,7 @@
         --menu-accent: #ff806c;
         --menu-border: #57534b;
         --rule: #c9c3b7;
-        --heading: Cormorant, Georgia, serif;
+        --heading: "Cormorant", Georgia, serif;
         --body: "Bricolage Grotesque", sans-serif;
         --label-font: "Inter", sans-serif;
       }
@@ -125,7 +125,7 @@
         inset: 0;
         z-index: -1;
         pointer-events: none;
-        background: url("/hero-doodles.webp") center / cover no-repeat;
+        background: none;
         mix-blend-mode: multiply; /* removes the image's white, keeps only the lines */
         opacity: 0.55; /* overall strength: raise for bolder doodles */
         /* faint in the middle (behind the headline), strong at the edges */
@@ -503,28 +503,53 @@
         width: 100%;
         height: 3px;
         background: currentColor;
-        transition: transform .2s ease, opacity .2s ease;
+        transition:
+          transform 0.2s ease,
+          opacity 0.2s ease;
       }
-      .menu-icon span:nth-child(1) { top: 0; }
-      .menu-icon span:nth-child(2) { top: 8px; }
-      .menu-icon span:nth-child(3) { top: 16px; }
+      .menu-icon span:nth-child(1) {
+        top: 0;
+      }
+      .menu-icon span:nth-child(2) {
+        top: 8px;
+      }
+      .menu-icon span:nth-child(3) {
+        top: 16px;
+      }
       @media (max-width: 48rem) {
         .site-header {
           min-height: 5rem;
-          padding: .85rem 1.25rem;
+          padding: 0.85rem 1.25rem;
           flex-wrap: wrap;
         }
-        .js .site-header { flex-wrap: nowrap; }
+        .js .site-header {
+          flex-wrap: nowrap;
+        }
         .page {
           background-size: 12rem 12rem;
           --doodle-mask:
-            radial-gradient(ellipse 90% 46% at 50% 53%, transparent 0%, #0001 42%, #0006 72%, #000 100%),
+            radial-gradient(
+              ellipse 90% 46% at 50% 53%,
+              transparent 0%,
+              #0001 42%,
+              #0006 72%,
+              #000 100%
+            ),
             linear-gradient(180deg, transparent 0%, #0008 8%, #000 18%);
         }
-        .paper-fallback { opacity: .22; }
-        .paper-image { opacity: .3; background-position: center; }
-        [data-theme="dark"] .paper-fallback { opacity: .16; }
-        [data-theme="dark"] .paper-image { opacity: .12; }
+        .paper-fallback {
+          opacity: 0.22;
+        }
+        .paper-image {
+          opacity: 0.3;
+          background-position: center;
+        }
+        [data-theme="dark"] .paper-fallback {
+          opacity: 0.16;
+        }
+        [data-theme="dark"] .paper-image {
+          opacity: 0.12;
+        }
         .hero-content {
           position: relative;
           isolation: isolate;
@@ -533,13 +558,19 @@
         .hero-content::before {
           content: "";
           position: absolute;
-          inset: -1rem -.5rem;
+          inset: -1rem -0.5rem;
           z-index: -1;
           pointer-events: none;
-          background: radial-gradient(ellipse at center, var(--paper) 22%,
-            color-mix(in srgb, var(--paper) 92%, transparent) 58%, transparent 100%);
+          background: radial-gradient(
+            ellipse at center,
+            var(--paper) 22%,
+            color-mix(in srgb, var(--paper) 92%, transparent) 58%,
+            transparent 100%
+          );
         }
-        h1 { font-size: clamp(2.25rem, 10vw, 4.5rem); }
+        h1 {
+          font-size: clamp(2.25rem, 10vw, 4.5rem);
+        }
         .bio {
           font-weight: 400;
           font-size: clamp(1.1rem, 4.5vw, 1.4rem);
@@ -550,7 +581,10 @@
           position: relative;
           z-index: 2;
         }
-        .js .brand { position: relative; z-index: 2; }
+        .js .brand {
+          position: relative;
+          z-index: 2;
+        }
         .js .site-nav {
           position: fixed;
           inset: 0;
@@ -563,7 +597,7 @@
           flex-direction: column;
           align-items: flex-start;
           justify-content: flex-start;
-          gap: .35rem;
+          gap: 0.35rem;
           overflow-y: auto;
           background: var(--button);
           color: var(--button-ink);
@@ -571,7 +605,9 @@
           transform: none;
           visibility: hidden;
           pointer-events: none;
-          transition: opacity .2s ease, visibility .2s ease;
+          transition:
+            opacity 0.2s ease,
+            visibility 0.2s ease;
           opacity: 0;
         }
         .js .site-header.is-open .site-nav {
@@ -581,30 +617,572 @@
         }
         .js .site-nav .nav-link {
           min-height: 44px;
-          padding: .15rem 0;
+          padding: 0.15rem 0;
           font-size: clamp(1.75rem, 7vw, 2.5rem);
           font-family: var(--label-font);
           font-weight: 600;
         }
-        .js .site-nav .nav-link:first-child { margin-top: auto; }
+        .js .site-nav .nav-link:first-child {
+          margin-top: auto;
+        }
         .js .site-nav .theme-toggle {
           margin: 1rem 0 auto;
-          padding: .65rem 0;
+          padding: 0.65rem 0;
           border-left: 0;
           font-size: 1rem;
         }
         .site-header.is-open .brand,
-        .site-header.is-open .menu-toggle { color: var(--button-ink); }
-        .site-header.is-open .brand-mark { color: var(--menu-accent); }
-        .site-header.is-open .menu-icon span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-        .site-header.is-open .menu-icon span:nth-child(2) { opacity: 0; }
-        .site-header.is-open .menu-icon span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-        body.menu-open { overflow: hidden; }
+        .site-header.is-open .menu-toggle {
+          color: var(--button-ink);
+        }
+        .site-header.is-open .brand-mark {
+          color: var(--menu-accent);
+        }
+        .site-header.is-open .menu-icon span:nth-child(1) {
+          transform: translateY(8px) rotate(45deg);
+        }
+        .site-header.is-open .menu-icon span:nth-child(2) {
+          opacity: 0;
+        }
+        .site-header.is-open .menu-icon span:nth-child(3) {
+          transform: translateY(-8px) rotate(-45deg);
+        }
+        body.menu-open {
+          overflow: hidden;
+        }
       }
       @media (max-width: 48rem) and (max-height: 32rem) {
-        .hero-content { padding: 1rem 0 1.5rem; }
-        .role { margin-top: 1rem; }
-        .bio { margin-top: 1rem; }
+        .hero-content {
+          padding: 1rem 0 1.5rem;
+        }
+        .role {
+          margin-top: 1rem;
+        }
+        .bio {
+          margin-top: 1rem;
+        }
+      }
+      .hero-content[hidden],
+      .project-view[hidden] {
+        display: none;
+      }
+      .hero-content {
+        position: relative;
+      }
+      .hero-projects {
+        width: min(100%, 68rem);
+        margin-top: clamp(1.5rem, 4vh, 3rem);
+      }
+      .project-prompt-span {
+        color: #ff5a45;
+        font: 700 0.75rem var(--body);
+      }
+      .project-prompt {
+        color: #6e685e;
+        font: 500 0.75rem var(--body);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .project-shelf {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 1rem 0.5rem 1.5rem;
+      }
+      .project-shelf::after {
+        content: "";
+        position: absolute;
+        bottom: 0.65rem;
+        left: 0;
+        right: 0;
+        height: 0.45rem;
+        border-radius: 2px;
+        background: #ae6238;
+        box-shadow: 0 3px 0 #75452d;
+        pointer-events: none;
+      }
+      .shelf-project {
+        position: relative;
+        flex: 1 1 0;
+        min-width: 0;
+        margin: 0 -0.35rem;
+        padding: 0;
+        border: 0;
+        background: var(--paper);
+        color: var(--ink);
+        text-align: left;
+        border-radius: 0.5rem;
+        box-shadow: 0 8px 22px #0003;
+        transition:
+          transform 0.22s ease,
+          box-shadow 0.22s ease;
+      }
+      .shelf-project:nth-child(1) {
+        transform: translateY(8px) rotate(-3deg) scale(0.94);
+      }
+      .shelf-project:nth-child(2) {
+        transform: rotate(-1deg);
+      }
+      .shelf-project:nth-child(3) {
+        transform: rotate(1deg);
+      }
+      .shelf-project:nth-child(4) {
+        transform: translateY(8px) rotate(3deg) scale(0.94);
+      }
+      .shelf-project:hover,
+      .shelf-project:focus-visible {
+        transform: translateY(-8px) scale(1.035);
+        z-index: 2;
+        box-shadow: 0 12px 28px #0004;
+      }
+      .mock-browser {
+        overflow: hidden;
+        border: 1px solid var(--rule);
+        border-radius: 0.5rem;
+      }
+      .mock-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.45rem 0.6rem;
+        background: var(--button);
+        color: var(--button-ink);
+        font: 500 0.65rem var(--label-font);
+      }
+      .mock-dot {
+        width: 0.4rem;
+        height: 0.4rem;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.7;
+      }
+      .mock-bar .mock-name {
+        margin-left: 0.35rem;
+      }
+      .shelf-project img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1.65;
+        object-fit: cover;
+        object-position: top left;
+      }
+      .shelf-caption {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.3rem;
+        padding: 0.55rem 0.65rem;
+        font: 600 0.8rem var(--label-font);
+      }
+      .shelf-caption span:last-child {
+        color: var(--label-accent);
+      }
+      .project-view {
+        width: min(100%, 76rem);
+        margin: auto;
+        padding: clamp(1rem, 4vw, 3rem) clamp(1.25rem, 4vw, 4rem) 3rem;
+      }
+      .project-back {
+        background: transparent;
+        border: 1px solid var(--rule);
+        border-radius: 2rem;
+        padding: 0.55rem 1rem;
+        color: var(--ink);
+        font: 600 0.85rem var(--label-font);
+      }
+      .project-view-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(15rem, 1fr);
+        align-items: center;
+        gap: clamp(1.5rem, 5vw, 5rem);
+        margin-top: 2rem;
+      }
+      .project-view .mock-browser {
+        box-shadow: 7px 7px 0 var(--rule);
+        background: var(--button);
+      }
+      .project-view img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .project-view p {
+        line-height: 1.6;
+      }
+      .project-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        padding: 0;
+        list-style: none;
+      }
+      .project-stack li {
+        border: 1px solid var(--rule);
+        padding: 0.25rem 0.65rem;
+        border-radius: 1rem;
+        font: 500 0.75rem var(--label-font);
+      }
+      .project-live {
+        display: inline-block;
+        margin-top: 0.6rem;
+        color: var(--label-accent);
+        font: 600 0.9rem var(--label-font);
+        text-underline-offset: 0.25em;
+      }
+      @media (max-width: 48rem) {
+        .project-shelf {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.8rem;
+          padding: 0.5rem 0.15rem 1rem;
+        }
+        .project-shelf::after {
+          display: none;
+        }
+        .shelf-project {
+          margin: 0;
+        }
+        .shelf-project:nth-child(n) {
+          transform: none;
+        }
+        .shelf-project img {
+          aspect-ratio: 1.9;
+        }
+        .project-view-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .shelf-project {
+          transition: none;
+        }
+      }
+      /* Hanging picture frames for the project shelf and story view. */
+      .shelf-project {
+        background: transparent;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .mock-browser {
+        position: relative;
+        overflow: visible;
+        border: 2px solid var(--ink);
+        border-radius: 0;
+        padding: 0.35rem;
+        background: var(--paper);
+        box-shadow: 4px 5px 0 var(--rule);
+      }
+      .mock-browser img {
+        border: 1px solid var(--rule);
+      }
+      .mock-bar {
+        display: none;
+      }
+      .shelf-caption {
+        padding: 0.6rem 0.2rem 0.2rem;
+      }
+      .project-view {
+        padding-block: 1rem 2rem;
+      }
+      .project-view-grid {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+        gap: clamp(2rem, 6vw, 6rem);
+        margin-top: clamp(1.5rem, 5vh, 4rem);
+      }
+      .project-view .mock-browser {
+        padding: 0.75rem;
+        background: var(--paper);
+        transform: rotate(-3deg);
+        box-shadow: 8px 9px 0 var(--rule);
+      }
+      .project-view img {
+        max-height: 45vh;
+        object-fit: contain;
+      }
+      .project-view h1 {
+        font-size: clamp(2rem, 4vw, 4rem);
+      }
+      .project-view #project-description {
+        font: 400 clamp(1rem, 1.35vw, 1.25rem)/1.5 var(--body);
+        letter-spacing: normal;
+        margin: 0.6rem 0;
+      }
+      .project-view #project-highlights {
+        color: var(--muted);
+        font: 500 0.85rem/1.5 var(--label-font);
+      }
+      @media (max-width: 48rem) {
+        .project-view {
+          padding: 0.5rem 1.25rem 1rem;
+        }
+        .project-view-grid {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+          margin-top: 1rem;
+        }
+        .project-view .mock-browser {
+          width: min(70%, 19rem);
+          margin: 0 auto;
+          padding: 0.4rem;
+        }
+        .project-view img {
+          max-height: 23vh;
+        }
+        .project-view h1 {
+          font-size: 2rem;
+        }
+        .project-view #project-description {
+          font-size: 1rem;
+          line-height: 1.45;
+        }
+      }
+      .page {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+      }
+      .page .hero {
+        min-height: 0;
+      }
+      .project-view {
+        max-height: 100%;
+        overflow: auto;
+      }
+      .story-extras {
+        margin: 1rem 0;
+        color: var(--ink);
+        font: 400 0.95rem/1.5 var(--body);
+      }
+      .story-extras > div {
+        border-top: 1px solid var(--rule);
+        padding: 0.65rem 0;
+      }
+      .story-extras dt {
+        color: var(--muted);
+        font: 700 0.7rem var(--label-font);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 0.25rem;
+      }
+      .story-extras dd {
+        margin: 0;
+      }
+      .project-live {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.3rem;
+        padding: 0.65rem 0.9rem;
+        background: var(--button);
+        color: var(--button-ink);
+        box-shadow: 3px 3px 0 var(--rule);
+        text-decoration: none;
+        font: 700 0.9rem var(--label-font);
+      }
+      .project-live svg {
+        width: 1.1rem;
+        height: 1.1rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .project-live:hover {
+        color: var(--menu-accent);
+      }
+      @media (max-height: 740px) {
+        .hero-content {
+          padding-top: 0.5rem;
+          padding-bottom: 0.5rem;
+        }
+        .hero .hero-content h1 {
+          font-size: clamp(2rem, min(8vw, 10vh), 7rem);
+        }
+        .hero-projects {
+          margin-top: 0.75rem;
+        }
+        .project-shelf {
+          padding-top: 0.5rem;
+        }
+        .project-view-grid {
+          margin-top: 1rem;
+        }
+      }
+      @media (max-width: 48rem) {
+        .shelf-project img {
+          max-height: 15vh;
+          object-fit: cover;
+        }
+        .project-view .mock-browser {
+          width: min(58%, 17rem);
+        }
+        .project-view img {
+          max-height: 20vh;
+        }
+      }
+      .mobile-project-menu {
+        display: none;
+      }
+      .mini-ui {
+        position: relative;
+        container-type: inline-size;
+        aspect-ratio: 1.8;
+        overflow: hidden;
+        background: #e9e5db;
+      }
+      .poster-art {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .poster-title {
+        font: 900 31px var(--label-font);
+        letter-spacing: -1.5px;
+      }
+      .poster-label {
+        font: 800 12px var(--label-font);
+        letter-spacing: 1.1px;
+      }
+      .project-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        border: 0;
+        border-radius: 0;
+        padding: 0.65rem 0.9rem;
+        background: var(--button);
+        color: var(--button-ink);
+        font: 700 0.9rem var(--label-font);
+        box-shadow: 3px 3px 0 var(--rule);
+      }
+      .project-back svg {
+        width: 1.1rem;
+        height: 1.1rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      @media (max-width: 48rem) {
+        .hero-projects,
+        .desktop-project-link {
+          display: none;
+        }
+        .mobile-project-menu {
+          display: block;
+          color: inherit;
+          font: 600 1.5rem var(--label-font);
+        }
+        .mobile-project-menu summary {
+          cursor: pointer;
+          min-height: 44px;
+        }
+        .mobile-project-menu div {
+          display: grid;
+          gap: 0.3rem;
+          padding: 0.3rem 0 0.5rem 1rem;
+        }
+        .mobile-project-menu a {
+          color: inherit;
+          font-size: 1rem;
+          padding: 0.35rem 0;
+          text-underline-offset: 0.2em;
+        }
+      }
+      .mini-ui {
+        display: block;
+      }
+      /* Match the wood and cream mat used by the bio's skill frames. */
+      .mock-browser,
+      .project-view .mock-browser {
+        border: 2px solid #2a1608;
+        border-radius: 3px;
+        padding: 0.4rem;
+        background: #b8571f;
+        box-shadow: 3px 4px 0 #2a160866;
+      }
+      .mock-browser .mini-ui {
+        border: 1.5px solid #2a1608;
+        background: #f7efdc;
+      }
+      .project-view .mock-browser {
+        padding: 0.65rem;
+      }
+      .mobile-project-menu .mini-ui {
+        border: 4px solid #b8571f;
+        outline: 1px solid #2a1608;
+      }
+      @media (max-width: 48rem) {
+        .js .site-nav .theme-toggle {
+          margin: 0.5rem 0 0;
+        }
+        .mobile-project-menu {
+          order: 10;
+          width: min(100%, 26rem);
+          margin-top: auto;
+          padding-top: 1rem;
+          font: 600 0.8rem var(--label-font);
+        }
+        .mobile-project-menu p {
+          margin: 0 0 0.65rem;
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
+        }
+        .mobile-project-menu > div {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.65rem;
+          padding: 0;
+        }
+        .mobile-project-menu a {
+          display: block;
+          min-width: 0;
+          padding: 0;
+          color: inherit;
+          font: 600 0.75rem var(--label-font);
+          text-decoration: none;
+        }
+        .mobile-project-menu .mini-ui {
+          margin-bottom: 0.3rem;
+        }
+        .mobile-project-menu a:focus-visible {
+          outline-offset: 2px;
+        }
+      }
+      @media (min-width: 48.01rem) {
+        .hero-content h1 {
+          font-size: clamp(2.2rem, 7.4vw, 142px);
+        }
+        .hero-content .role {
+          font-size: clamp(0.8rem, 1.3vw, 0.95rem);
+        }
+        .hero-content .bio {
+          font-size: clamp(1rem, 1.8vw, 1.7rem);
+        }
+        .hero-content {
+          padding-bottom: clamp(10rem, 24vh, 15rem);
+        }
+        .hero:has(.hero-content:not([hidden])) {
+          padding-bottom: 0;
+        }
+        .hero-projects {
+          position: absolute;
+          bottom: clamp(-6rem, -9vh, -3.5rem);
+          left: 50%;
+          transform: translateX(-50%);
+          width: min(100%, 68rem);
+          margin: 0;
+        }
+        .hero-projects .project-shelf::after {
+          display: none;
+        }
+      }
+      @media (min-width: 48.01rem) and (max-height: 740px) {
+        .hero-content h1 {
+          font-size: clamp(2rem, min(6.9vw, 8.6vh), 6rem);
+        }
       }
     </style>
   </head>
@@ -1174,11 +1752,53 @@
       </svg>
 
       <header class="site-header">
-        <button class="menu-toggle" id="menu-toggle" type="button"
-          aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
-          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span class="menu-icon" aria-hidden="true"
+            ><span></span><span></span><span></span
+          ></span>
         </button>
         <nav class="site-nav" id="site-nav" aria-label="Connect and appearance">
+          <div class="mobile-project-menu">
+            <p>Selected projects</p>
+            <div>
+              <a href="#project/jtracker"
+                ><span
+                  class="mini-ui"
+                  data-mock="jtracker"
+                  aria-hidden="true"
+                ></span
+                ><span>JTracker</span></a
+              ><a href="#project/quillo"
+                ><span
+                  class="mini-ui"
+                  data-mock="quillo"
+                  aria-hidden="true"
+                ></span
+                ><span>Quillo</span></a
+              ><a href="#project/woodora"
+                ><span
+                  class="mini-ui"
+                  data-mock="woodora"
+                  aria-hidden="true"
+                ></span
+                ><span>Woodora</span></a
+              ><a href="#project/promptly"
+                ><span
+                  class="mini-ui"
+                  data-mock="promptly"
+                  aria-hidden="true"
+                ></span
+                ><span>Promptly</span></a
+              >
+            </div>
+          </div>
           <button class="nav-link" id="copy-email" type="button">
             <span id="copy-label">Copy email</span>
           </button>
@@ -1191,7 +1811,7 @@
           >
           <a
             class="nav-link"
-            href="https://www.linkedin.com/in/krisno-kumar-ghosh/"
+            href="https://www.linkedin.com/in/krisno-ghosh/"
             target="_blank"
             rel="noopener noreferrer"
             >LinkedIn</a
@@ -1216,7 +1836,7 @@
         </nav>
       </header>
       <main class="hero" id="profile">
-        <div class="hero-content">
+        <div class="hero-content" id="hero-home">
           <h1><span>I'm Krisno</span><span>Kumar Ghosh</span></h1>
           <p class="role">Software Engineer</p>
           <p class="bio">
@@ -1602,20 +2222,452 @@
                 /></svg></span
             >. I enjoy turning complex ideas into simple, dependable products.
           </p>
+          <div class="hero-projects" id="blueprint">
+            <p class="project-prompt">
+              <span class="project-prompt-span">Selected work ·</span> Explore a
+              project
+            </p>
+            <div
+              class="project-shelf"
+              role="group"
+              aria-label="Explore projects"
+            >
+              <button
+                class="shelf-project"
+                type="button"
+                data-project="jtracker"
+                aria-label="View Jtracker details"
+              >
+                <div class="mock-browser">
+                  <div class="mock-bar" aria-hidden="true">
+                    <i class="mock-dot"></i><i class="mock-dot"></i
+                    ><i class="mock-dot"></i
+                    ><span class="mock-name">Jtracker</span>
+                  </div>
+                  <div
+                    class="mini-ui"
+                    data-mock="jtracker"
+                    aria-hidden="true"
+                  ></div>
+                </div>
+                <div class="shelf-caption">
+                  <span>Jtracker</span><span aria-hidden="true">↗</span>
+                </div>
+              </button>
+              <button
+                class="shelf-project"
+                type="button"
+                data-project="quillo"
+                aria-label="View Quillo details"
+              >
+                <div class="mock-browser">
+                  <div class="mock-bar" aria-hidden="true">
+                    <i class="mock-dot"></i><i class="mock-dot"></i
+                    ><i class="mock-dot"></i
+                    ><span class="mock-name">Quillo</span>
+                  </div>
+                  <div
+                    class="mini-ui"
+                    data-mock="quillo"
+                    aria-hidden="true"
+                  ></div>
+                </div>
+                <div class="shelf-caption">
+                  <span>Quillo</span><span aria-hidden="true">↗</span>
+                </div>
+              </button>
+              <button
+                class="shelf-project"
+                type="button"
+                data-project="woodora"
+                aria-label="View Woodora details"
+              >
+                <div class="mock-browser">
+                  <div class="mock-bar" aria-hidden="true">
+                    <i class="mock-dot"></i><i class="mock-dot"></i
+                    ><i class="mock-dot"></i
+                    ><span class="mock-name">Woodora</span>
+                  </div>
+                  <div
+                    class="mini-ui"
+                    data-mock="woodora"
+                    aria-hidden="true"
+                  ></div>
+                </div>
+                <div class="shelf-caption">
+                  <span>Woodora</span><span aria-hidden="true">↗</span>
+                </div>
+              </button>
+              <button
+                class="shelf-project"
+                type="button"
+                data-project="promptly"
+                aria-label="View Promptly details"
+              >
+                <div class="mock-browser">
+                  <div class="mock-bar" aria-hidden="true">
+                    <i class="mock-dot"></i><i class="mock-dot"></i
+                    ><i class="mock-dot"></i
+                    ><span class="mock-name">Promptly</span>
+                  </div>
+                  <div
+                    class="mini-ui"
+                    data-mock="promptly"
+                    aria-hidden="true"
+                  ></div>
+                </div>
+                <div class="shelf-caption">
+                  <span>Promptly</span><span aria-hidden="true">↗</span>
+                </div>
+              </button>
+            </div>
+            <noscript
+              ><p>
+                <a href="https://jtracker-beta.vercel.app/">Jtracker</a> ·
+                <a href="https://quillo-kappa.vercel.app/">Quillo</a> ·
+                <a href="https://woodora-orcin.vercel.app/">Woodora</a> ·
+                <a href="https://promptly-ten-xi.vercel.app/">Promptly</a>
+              </p></noscript
+            >
+          </div>
+        </div>
+        <div class="project-view" id="project-view" hidden>
+          <button class="project-back" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+            Back
+          </button>
+          <div class="project-view-grid">
+            <div class="mock-browser">
+              <div class="mock-bar" aria-hidden="true">
+                <i class="mock-dot"></i><i class="mock-dot"></i
+                ><i class="mock-dot"></i
+                ><span class="mock-name" id="mock-name"></span>
+              </div>
+              <div class="mini-ui" id="project-mockup" role="img"></div>
+            </div>
+            <div class="project-story">
+              <h1 id="project-title" tabindex="-1"></h1>
+              <p id="project-description"></p>
+              <dl class="story-extras">
+                <div>
+                  <dt>Features</dt>
+                  <dd id="project-highlights"></dd>
+                </div>
+                <div>
+                  <dt>Technologies</dt>
+                  <dd id="project-stack"></dd>
+                </div>
+              </dl>
+              <a
+                class="project-live"
+                id="project-live"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Visit live project
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17L17 7M8 7h9v9" /></svg
+              ></a>
+            </div>
+          </div>
         </div>
       </main>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script>
-      // NEW: show the doodle image only if the file really exists.
-      // If /hero-doodles.webp is missing, the old SVG sketch stays as a fallback.
-      (function () {
-        const img = new Image();
-        img.onload = () =>
-          document.getElementById("page").classList.add("has-image");
-        img.src = "/hero-doodles.webp";
-      })();
-
+      const blueprintProjects = {
+        jtracker: {
+          name: "Jtracker",
+          category: "Job tracking",
+          description:
+            "A personal dashboard for tracking job applications, including companies, roles, sources, salary ranges, statuses, notes and follow-up dates.",
+          url: "https://jtracker-beta.vercel.app/",
+          features: [
+            "Application tracking",
+            "Google Sheets sync",
+            "Claude MCP",
+            "Charts",
+          ],
+          stack: [
+            "Next.js",
+            "TypeScript",
+            "React",
+            "Tailwind CSS",
+            "HeroUI",
+            "MongoDB",
+            "Better Auth",
+            "MCP",
+            "Google Sheets API",
+            "Recharts",
+            "GSAP",
+            "Gravity UI Icons",
+            "React Icons",
+          ],
+        },
+        quillo: {
+          name: "Quillo",
+          category: "Blog / CMS",
+          description:
+            "A publishing platform where readers browse, search and filter articles, writers manage their posts, and admins oversee the platform through analytics and management tools.",
+          url: "https://quillo-kappa.vercel.app/",
+          features: [
+            "Article search and filters",
+            "Infinite scroll",
+            "Writer dashboard",
+            "Admin analytics",
+          ],
+          stack: [
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "Better Auth",
+            "Node.js",
+            "Express.js",
+            "MongoDB",
+          ],
+        },
+        woodora: {
+          name: "Woodora",
+          category: "Furniture commerce",
+          description:
+            "A furniture store with an AI shopping assistant that recommends products from live inventory by room, style and budget. Shoppers can search, filter, check out and review their orders.",
+          url: "https://woodora-orcin.vercel.app/",
+          features: [
+            "AI shopping assistant",
+            "Live inventory recommendations",
+            "Instant search and filters",
+            "Cart and checkout",
+            "Order history",
+          ],
+          stack: [
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "Better Auth",
+            "Node.js",
+            "Express.js",
+            "MongoDB",
+            "Groq",
+            "Vercel AI SDK",
+          ],
+        },
+        promptly: {
+          name: "Promptly",
+          category: "Prompt marketplace",
+          description:
+            "A marketplace for discovering and sharing AI prompts. Users can copy, bookmark and review prompts, creators manage their listings, and admins oversee the platform.",
+          url: "https://promptly-ten-xi.vercel.app/",
+          features: [
+            "Prompt discovery",
+            "Copy and bookmarks",
+            "Reviews",
+            "Creator dashboard",
+            "Admin panel",
+          ],
+          stack: [
+            "Next.js",
+            "JavaScript",
+            "Tailwind CSS",
+            "Better Auth",
+            "Node.js",
+            "Express.js",
+            "MongoDB",
+          ],
+        },
+      };
+      // Original interface illustrations, drawn entirely with HTML, CSS and inline SVG.
+      function mockupMarkup(id) {
+        const ink = "#202020",
+          paper = "#f5f1e8";
+        const colors = {
+          jtracker: "#303030",
+          quillo: "#2455d9",
+          woodora: "#e56d28",
+          promptly: "#d94235",
+        };
+        const names = {
+          jtracker: "JTracker",
+          quillo: "Quillo",
+          woodora: "Woodora",
+          promptly: "Promptly",
+        };
+        const color = colors[id];
+        if (!color) return "";
+        const rect = (x, y, w, h, fill, rx = 3) =>
+          '<rect x="' +
+          x +
+          '" y="' +
+          y +
+          '" width="' +
+          w +
+          '" height="' +
+          h +
+          '" rx="' +
+          rx +
+          '" fill="' +
+          fill +
+          '"/>';
+        const text = (x, y, value, size = 10, fill = ink, weight = 600) =>
+          '<text x="' +
+          x +
+          '" y="' +
+          y +
+          '" font-size="' +
+          size +
+          '" fill="' +
+          fill +
+          '" font-weight="' +
+          weight +
+          '">' +
+          value +
+          "</text>";
+        const line = (x, y, w, fill = "#c9c3b9") => rect(x, y, w, 3, fill, 1.5);
+        let ui = "";
+        if (id === "jtracker") {
+          ui =
+            rect(12, 39, 70, 150, ink) +
+            text(20, 55, "JTracker", 11, paper, 800) +
+            text(20, 76, "Home", 8, paper) +
+            text(20, 92, "Applications", 8, paper) +
+            text(20, 108, "Interviews", 8, paper) +
+            text(94, 55, "Application overview", 13, ink, 800) +
+            rect(94, 65, 75, 30, "#ded8ce") +
+            rect(175, 65, 75, 30, "#ded8ce") +
+            rect(256, 65, 89, 30, "#ded8ce") +
+            text(100, 76, "Applications", 7) +
+            text(100, 89, "223", 12) +
+            text(181, 76, "Interviews", 7) +
+            text(181, 89, "12", 12) +
+            text(262, 76, "Response rate", 7) +
+            text(262, 89, "6%", 12) +
+            rect(94, 103, 251, 81, "#e4ded3") +
+            text(103, 116, "Application volume", 9) +
+            '<path d="M104 173L132 158 159 163 189 139 216 156 248 135 279 142 331 124" fill="none" stroke="' +
+            ink +
+            '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+        } else if (id === "quillo") {
+          ui =
+            rect(12, 39, 336, 25, color) +
+            text(21, 55, "Quillo", 12, paper, 800) +
+            text(252, 55, "Explore   Write", 8, paper) +
+            text(24, 89, "Insights & ideas", 18, ink, 800) +
+            line(24, 97, 130) +
+            [0, 1, 2]
+              .map((n) => {
+                const x = 24 + n * 105;
+                return (
+                  rect(x, 108, 94, 52, ["#bdd0ee", "#ebbd9f", "#d1c5ad"][n]) +
+                  '<path d="M' +
+                  (x + 6) +
+                  ' 153l22-27 18 16 17-21 25 32Z" fill="' +
+                  [color, "#a45d35", "#756044"][n] +
+                  '"/>' +
+                  line(x, 166, 76) +
+                  line(x, 174, 52)
+                );
+              })
+              .join("");
+        } else if (id === "woodora") {
+          ui =
+            rect(12, 39, 336, 24, ink) +
+            text(21, 55, "Woodora", 11, paper, 800) +
+            text(246, 55, "Rooms   Cart", 8, paper) +
+            rect(12, 67, 212, 119, "#e6ccb0") +
+            text(22, 86, "Furniture", 18, ink, 800) +
+            '<g stroke="' +
+            ink +
+            '" stroke-width="2"><rect x="56" y="107" width="126" height="43" rx="10" fill="' +
+            color +
+            '"/><rect x="46" y="136" width="146" height="25" rx="6" fill="#ba5624"/><path d="M60 162v9M179 162v9M119 109v27"/></g>' +
+            rect(231, 67, 117, 119, "#f0e2d1") +
+            text(240, 83, "AI assistant", 10, ink, 800) +
+            rect(239, 93, 99, 32, color) +
+            text(245, 106, "Find a sofa", 8, paper) +
+            text(245, 116, "under $500", 8, paper) +
+            line(240, 137, 91) +
+            line(240, 146, 70) +
+            line(240, 155, 82);
+        } else {
+          ui =
+            rect(12, 39, 336, 24, ink) +
+            text(22, 55, "Promptly", 11, paper, 800) +
+            text(248, 55, "Discover   Studio", 8, paper) +
+            text(22, 87, "Prompt marketplace", 17, ink, 800) +
+            rect(22, 97, 211, 83, ink) +
+            text(32, 112, "PROMPT EDITOR", 8, "#f18b7f", 800) +
+            text(32, 132, "&gt; Write a creative brief", 9, paper) +
+            line(32, 141, 162, "#77716a") +
+            line(32, 149, 125, "#77716a") +
+            rect(32, 159, 43, 12, color) +
+            text(38, 168, "Copy", 7, paper) +
+            rect(241, 97, 98, 83, "#ead5cd") +
+            text(250, 114, "Saved prompts", 9, ink, 800) +
+            line(250, 125, 72) +
+            line(250, 134, 61) +
+            line(250, 143, 68);
+        }
+        return (
+          '<svg class="poster-art" viewBox="0 0 360 200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">' +
+          rect(0, 0, 360, 200, color, 0) +
+          text(12, 29, names[id], 25, paper, 900) +
+          rect(8, 34, 344, 161, paper, 5) +
+          ui +
+          "</svg>"
+        );
+      }
+      document.querySelectorAll("[data-mock]").forEach((el) => {
+        el.innerHTML = mockupMarkup(el.dataset.mock);
+      });
+      const home = document.getElementById("hero-home");
+      const view = document.getElementById("project-view");
+      const shelfNodes = document.querySelectorAll(".shelf-project");
+      let currentProject = null;
+      function showView(id, focus = false) {
+        const project = Object.hasOwn(blueprintProjects, id)
+          ? blueprintProjects[id]
+          : null;
+        currentProject = project ? id : null;
+        home.hidden = !!project;
+        view.hidden = !project;
+        if (!project) {
+          if (focus && !matchMedia("(max-width: 48rem)").matches)
+            (document.querySelector(".shelf-project") || home).focus();
+          return;
+        }
+        document.getElementById("project-title").textContent = project.name;
+        document.getElementById("mock-name").textContent = project.name;
+        document.getElementById("project-description").textContent =
+          project.description;
+        document.getElementById("project-highlights").textContent =
+          project.features.join(" · ");
+        const mockup = document.getElementById("project-mockup");
+        mockup.innerHTML = mockupMarkup(id);
+        mockup.setAttribute(
+          "aria-label",
+          project.name + " interface illustration",
+        );
+        document.getElementById("project-live").href = project.url;
+        document.getElementById("project-stack").textContent =
+          project.stack.join(", ");
+        if (focus) document.getElementById("project-title").focus();
+      }
+      function syncView(focus = false) {
+        const match = location.hash.match(/^#project\/([a-z]+)$/);
+        showView(match ? match[1] : null, focus);
+      }
+      shelfNodes.forEach((node) =>
+        node.addEventListener("click", () => {
+          location.hash = "project/" + node.dataset.project;
+        }),
+      );
+      document.querySelector(".project-back").addEventListener("click", () => {
+        location.hash = "blueprint";
+      });
+      window.addEventListener("hashchange", () => syncView(true));
+      syncView();
+    </script>
+    <script>
       const root = document.documentElement;
       const themeButton = document.getElementById("theme-toggle");
       const themeLabel = document.getElementById("theme-label");
@@ -1631,7 +2683,10 @@
         header.classList.toggle("is-open", open);
         document.body.classList.toggle("menu-open", open);
         menuButton.setAttribute("aria-expanded", String(open));
-        menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        menuButton.setAttribute(
+          "aria-label",
+          open ? "Close menu" : "Open menu",
+        );
         if (open) navigation.querySelector("button, a")?.focus();
         else if (restoreFocus && mobileLayout.matches) menuButton.focus();
       }
@@ -1640,7 +2695,8 @@
         if (menuOpen) setMenuOpen(false, false);
       });
       navigation.addEventListener("click", (event) => {
-        if (menuOpen && event.target.closest("a, #copy-email")) setMenuOpen(false);
+        if (menuOpen && event.target.closest("a, #copy-email"))
+          setMenuOpen(false);
       });
       document.addEventListener("keydown", (event) => {
         if (!menuOpen) return;
@@ -1648,7 +2704,11 @@
           event.preventDefault();
           setMenuOpen(false);
         } else if (event.key === "Tab") {
-          const controls = [brand, menuButton, ...navigation.querySelectorAll("button, a")].filter(Boolean);
+          const controls = [
+            brand,
+            menuButton,
+            ...navigation.querySelectorAll("button, a"),
+          ].filter(Boolean);
           const first = controls[0];
           const last = controls[controls.length - 1];
           if (event.shiftKey && document.activeElement === first) {
@@ -1695,7 +2755,7 @@
           return;
         toggleTheme();
       });
-      const email = "hello@example.com";
+      const email = "krishnokumarghosh112@gmail.com";
       const toast = document.getElementById("toast");
       const copyLabel = document.getElementById("copy-label");
       let toastTimer, copyTimer;
