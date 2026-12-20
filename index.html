@@ -1,0 +1,1764 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=Inter:wght@400..700&amp;family=Cormorant:wght@500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <title>Krisno Kumar Ghosh — Software Engineer</title>
+    <script>
+      document.documentElement.classList.add("js");
+      // Set the theme before painting the page.
+      try {
+        const saved = localStorage.getItem("profile-theme");
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+      } catch {
+        document.documentElement.dataset.theme = matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches
+          ? "dark"
+          : "light";
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f3f1ec;
+        --ink: #262522;
+        --muted: #59564f;
+        --coral: #ff5a45;
+        --label-accent: #ad382b;
+        --drawing: #777064;
+        --grid: #d4d0c6;
+        --button: #1d1d1b;
+        --button-ink: #f5f0e4;
+        --rule: #c9c3b7;
+        --heading: Cormorant, Georgia, serif;
+        --body: "Bricolage Grotesque", sans-serif;
+        --label-font: "Inter", sans-serif;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --paper: #211f1b;
+        --ink: #f3ede1;
+        --muted: #c2b9a9;
+        --coral: #ff5a45;
+        --label-accent: #ff8a77;
+        --drawing: #bcb09b;
+        --grid: #39362f;
+        --button: #efe9dd;
+        --button-ink: #24211c;
+        --rule: #50493e;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--body);
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      /* ------------------------------------------------------------------
+       PAGE WRAPPER
+       - background-color is REQUIRED: the doodle image uses
+         mix-blend-mode: multiply, which needs a solid color behind it.
+       - the grid is now much fainter and wider (30rem = 480px), like the
+         reference site.
+       ------------------------------------------------------------------ */
+      .page {
+        position: relative;
+        isolation: isolate;
+        min-height: 100vh;
+        min-height: 100svh;
+        overflow: clip;
+        background-color: var(--paper);
+        background-image:
+          linear-gradient(
+            color-mix(in srgb, var(--grid) 35%, transparent) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            90deg,
+            color-mix(in srgb, var(--grid) 35%, transparent) 1px,
+            transparent 1px
+          );
+        background-size: 30rem 30rem;
+        /* Doodle visibility map (shared by image + fallback):
+         layer 1 = left/right: strong at both sides, faint & cloudy in the middle
+         layer 2 = top: header area stays clear, doodles fade in below it */
+        --doodle-mask:
+          linear-gradient(
+            90deg,
+            #000 0%,
+            rgba(0, 0, 0, 0.85) 8%,
+            rgba(0, 0, 0, 0.35) 20%,
+            rgba(0, 0, 0, 0.09) 32%,
+            rgba(0, 0, 0, 0.05) 50%,
+            rgba(0, 0, 0, 0.09) 68%,
+            rgba(0, 0, 0, 0.35) 80%,
+            rgba(0, 0, 0, 0.85) 92%,
+            #000 100%
+          ),
+          linear-gradient(180deg, transparent 0, transparent 3rem, #000 8rem);
+        transition: background-color 0.3s ease;
+      }
+
+      /* ------------------------------------------------------------------
+       NEW: IMAGE-BASED DOODLE BACKGROUND (like the reference site)
+       Put your generated image at:  /hero-doodles.webp
+       (in a Next.js project that means  public/hero-doodles.webp)
+       It stays hidden until the image loads (see the script at the bottom).
+       ------------------------------------------------------------------ */
+      .paper-image {
+        display: none;
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: url("/hero-doodles.webp") center / cover no-repeat;
+        mix-blend-mode: multiply; /* removes the image's white, keeps only the lines */
+        opacity: 0.55; /* overall strength: raise for bolder doodles */
+        /* faint in the middle (behind the headline), strong at the edges */
+      }
+      .page.has-image .paper-image {
+        display: block;
+      }
+
+      /* Both doodle layers use the same fade map from --doodle-mask */
+      .paper-image,
+      .paper-fallback {
+        -webkit-mask-image: var(--doodle-mask);
+        mask-image: var(--doodle-mask);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+      }
+      /* Narrow screens: keep more doodles visible in the middle */
+      @media (max-width: 44rem) {
+        .page {
+          --doodle-mask:
+            linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.15) 50%, #000 100%),
+            linear-gradient(180deg, transparent 0, transparent 3rem, #000 8rem);
+        }
+      }
+
+      /* Dark mode: invert dark lines into light lines on the dark paper */
+      [data-theme="dark"] .paper-image {
+        filter: invert(1);
+        mix-blend-mode: screen;
+        opacity: 0.12;
+      }
+
+      /* ------------------------------------------------------------------
+       OLD SVG SKETCH: kept only as a fallback so the page is not empty
+       before you add hero-doodles.webp. It hides itself automatically
+       once the image loads. You can delete it later.
+       ------------------------------------------------------------------ */
+      .paper-fallback {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        color: var(--drawing);
+        opacity: 0.5;
+        pointer-events: none;
+      }
+      [data-theme="dark"] .paper-fallback {
+        opacity: 0.32;
+      }
+      .page.has-image .paper-fallback {
+        display: none;
+      }
+
+      .site-header {
+        display: flex;
+        justify-content: right;
+        align-items: center;
+        padding: 1.7rem clamp(1.25rem, 4vw, 4.5rem);
+        min-height: 6.5rem;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .brand-mark {
+        width: 3.5rem;
+        height: 3rem;
+        flex: none;
+        color: var(--label-accent);
+      }
+      .brand-mark text {
+        font-family: var(--heading);
+        font-weight: 500;
+      }
+      .brand-name {
+        border-left: 1px solid var(--rule);
+        padding-left: 0.75rem;
+        font-family: var(--label-font);
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        line-height: 1.3;
+      }
+      .brand:hover .brand-name {
+        color: var(--label-accent);
+      }
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid var(--label-accent);
+        outline-offset: 4px;
+      }
+      .site-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.15rem;
+        padding: 0.3rem 0.6rem;
+        color: #f5f0e4;
+        background: #1d1d1b;
+        box-shadow: 3px 3px 0 var(--rule);
+        transform: rotate(2deg);
+        transition: all 200ms;
+      }
+      .site-nav:hover {
+        transform: none;
+        transition: all 200ms;
+      }
+      .nav-link,
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.45rem 0.65rem;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+      .nav-link {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      .nav-link:hover,
+      .theme-toggle:hover {
+        color: #ff806c;
+      }
+      .site-nav :focus-visible {
+        outline-color: #ff806c;
+        outline-offset: 1px;
+      }
+      .theme-toggle {
+        gap: 0.45rem;
+        border-left: 1px solid #57534b;
+        margin-left: 0.35rem;
+        padding-left: 0.9rem;
+      }
+      .theme-toggle svg {
+        width: 1.15rem;
+        height: 1.15rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .sun {
+        display: none;
+      }
+      [data-theme="dark"] .sun {
+        display: block;
+      }
+      [data-theme="dark"] .moon {
+        display: none;
+      }
+      .hero {
+        min-height: calc(100svh - 6.5rem);
+        display: flex;
+        flex-direction: column;
+        padding: 0 clamp(1.25rem, 4vw, 4.5rem) 1.5rem;
+      }
+      .hero-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem 0 3rem;
+      }
+      .eyebrow,
+      .section-label,
+      .colophon {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .eyebrow {
+        margin: 0 0 1.5rem;
+      }
+      .eyebrow span {
+        color: var(--label-accent);
+      }
+      h1 {
+        margin: 0;
+        color: var(--coral);
+        font-style: normal;
+        font-weight: 500;
+        font-size: clamp(2.5rem, 8.85vw, 170px); /* 170px on big screens */
+        line-height: 0.92; /* 156.4px at 170px */
+        font-family: var(--heading);
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+      h1 span {
+        display: block;
+      }
+      .role {
+        display: inline-block;
+        margin: 1.8rem 0 0;
+        padding: 0.55rem 1.3rem;
+        background: #1d1d1b;
+        color: #f5f0e4;
+        font-family: var(--label-font);
+        font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        box-shadow: 4px 4px 0 var(--coral);
+        transform: rotate(-2deg);
+      }
+      /* Statement sentence with hanging picture-frame logos */
+      .bio {
+        font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+        font-style: normal;
+        font-weight: 300;
+        font-size: clamp(1.1rem, 2.1vw, 2rem); /* 32px max */
+        line-height: 1.5;
+        color: #000000;
+        max-width: 56rem;
+        margin: 1.6rem 0 0;
+        letter-spacing: 0;
+        text-wrap: balance;
+      }
+      [data-theme="dark"] .bio {
+        color: var(--ink);
+      } /* #000 would vanish on the dark page */
+      .frame {
+        display: inline-block;
+        width: 1.22em;
+        height: 1.45em;
+        margin: 0 0.1em;
+        vertical-align: -0.45em;
+        transform: rotate(var(--r, 0deg));
+        transform-origin: 50% 0; /* swings from the nail */
+        transition: transform 0.25s ease;
+      }
+      .frame svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .frame:hover {
+        transform: rotate(0deg) translateY(2px);
+      }
+      .toast {
+        position: fixed;
+        z-index: 3;
+        bottom: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--button);
+        color: var(--button-ink);
+        padding: 0.7rem 1rem;
+        font-weight: 600;
+      }
+      .toast:empty {
+        padding: 0;
+      }
+      @media (min-width: 64rem) and (min-height: 45rem) {
+        .page {
+          height: 100svh;
+          min-height: 0;
+        } /* hero = exactly one screen */
+        .hero {
+          min-height: 0;
+          flex: 1;
+        }
+        .page {
+          display: flex;
+          flex-direction: column;
+        }
+      }
+      @media (max-width: 44rem) {
+        .site-header {
+          min-height: 5.5rem;
+          padding: 1.1rem 1.25rem;
+        }
+        .hero {
+          min-height: calc(100svh - 5.5rem);
+        }
+        .hero-content {
+          padding: 2.5rem 0;
+        }
+        h1 {
+          font-size: clamp(2.25rem, 9.4vw, 4.5rem);
+        }
+        .site-nav {
+          transform: none;
+        }
+      }
+      @media (max-width: 34rem) {
+        .site-header {
+          flex-wrap: wrap;
+          gap: 0.8rem;
+        }
+        .site-nav {
+          width: 100%;
+          justify-content: space-between;
+          padding: 0.2rem;
+        }
+        .nav-link,
+        .theme-toggle {
+          font-size: 0.8rem;
+          padding: 0.4rem;
+        }
+        .theme-toggle {
+          margin-left: 0;
+          padding-left: 0.55rem;
+        }
+      }
+      @media (max-width: 48rem) {
+        .brand-name {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      /* The page fills the visible viewport and can grow on short screens. */
+      .page {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+      .site-header {
+        position: relative;
+        z-index: 5;
+        flex: none;
+      }
+      .hero {
+        flex: 1;
+        min-height: 0;
+      }
+      .menu-toggle {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+      }
+      .menu-icon {
+        position: relative;
+        width: 29px;
+        height: 20px;
+      }
+      .menu-icon span {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: currentColor;
+        transition: transform .2s ease, opacity .2s ease;
+      }
+      .menu-icon span:nth-child(1) { top: 0; }
+      .menu-icon span:nth-child(2) { top: 8px; }
+      .menu-icon span:nth-child(3) { top: 16px; }
+      @media (max-width: 48rem) {
+        .site-header {
+          min-height: 5rem;
+          padding: .85rem 1.25rem;
+          flex-wrap: wrap;
+        }
+        .js .site-header { flex-wrap: nowrap; }
+        .page {
+          background-size: 12rem 12rem;
+          --doodle-mask:
+            radial-gradient(ellipse 90% 46% at 50% 53%, transparent 0%, #0001 42%, #0006 72%, #000 100%),
+            linear-gradient(180deg, transparent 0%, #0008 8%, #000 18%);
+        }
+        .paper-fallback { opacity: .22; }
+        .paper-image { opacity: .3; background-position: center; }
+        [data-theme="dark"] .paper-fallback { opacity: .16; }
+        [data-theme="dark"] .paper-image { opacity: .12; }
+        .hero-content {
+          position: relative;
+          isolation: isolate;
+          padding: 1.75rem 0 2.5rem;
+        }
+        .hero-content::before {
+          content: "";
+          position: absolute;
+          inset: -1rem -.5rem;
+          z-index: -1;
+          pointer-events: none;
+          background: radial-gradient(ellipse at center, var(--paper) 22%,
+            color-mix(in srgb, var(--paper) 92%, transparent) 58%, transparent 100%);
+        }
+        h1 { font-size: clamp(2.25rem, 10vw, 4.5rem); }
+        .bio {
+          font-weight: 400;
+          font-size: clamp(1.1rem, 4.5vw, 1.4rem);
+          max-width: 34rem;
+        }
+        .js .menu-toggle {
+          display: inline-flex;
+          position: relative;
+          z-index: 2;
+        }
+        .js .brand { position: relative; z-index: 2; }
+        .js .site-nav {
+          position: fixed;
+          inset: 0;
+          z-index: 1;
+          width: auto;
+          height: 100vh;
+          height: 100dvh;
+          padding: 5.5rem 1.75rem 2rem;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: flex-start;
+          gap: .35rem;
+          overflow-y: auto;
+          background: #1d1d1b;
+          color: #f5f0e4;
+          box-shadow: none;
+          transform: none;
+          visibility: hidden;
+          pointer-events: none;
+          transition: opacity .2s ease, visibility .2s ease;
+          opacity: 0;
+        }
+        .js .site-header.is-open .site-nav {
+          visibility: visible;
+          pointer-events: auto;
+          opacity: 1;
+        }
+        .js .site-nav .nav-link {
+          min-height: 44px;
+          padding: .15rem 0;
+          font-size: clamp(1.75rem, 7vw, 2.5rem);
+          font-family: var(--label-font);
+          font-weight: 600;
+        }
+        .js .site-nav .nav-link:first-child { margin-top: auto; }
+        .js .site-nav .theme-toggle {
+          margin: 1rem 0 auto;
+          padding: .65rem 0;
+          border-left: 0;
+          font-size: 1rem;
+        }
+        .site-header.is-open .brand,
+        .site-header.is-open .menu-toggle { color: #f5f0e4; }
+        .site-header.is-open .brand-mark { color: #ff806c; }
+        .site-header.is-open .menu-icon span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .site-header.is-open .menu-icon span:nth-child(2) { opacity: 0; }
+        .site-header.is-open .menu-icon span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+        body.menu-open { overflow: hidden; }
+      }
+      @media (max-width: 48rem) and (max-height: 32rem) {
+        .hero-content { padding: 1rem 0 1.5rem; }
+        .role { margin-top: 1rem; }
+        .bio { margin-top: 1rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <symbol id="lg-react" viewBox="0 0 24 24">
+          <g fill="none" stroke="#61DAFB" stroke-width="1.3">
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" />
+            <ellipse
+              cx="12"
+              cy="12"
+              rx="10"
+              ry="4.2"
+              transform="rotate(60 12 12)"
+            />
+            <ellipse
+              cx="12"
+              cy="12"
+              rx="10"
+              ry="4.2"
+              transform="rotate(120 12 12)"
+            />
+          </g>
+          <circle cx="12" cy="12" r="1.9" fill="#61DAFB" />
+        </symbol>
+        <symbol id="lg-next" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="11" fill="#111" />
+          <path
+            d="M8.2 7.5v9M8.2 7.5l8 9.5M15.8 7.5v6"
+            stroke="#fff"
+            stroke-width="1.5"
+            fill="none"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="lg-ts" viewBox="0 0 24 24">
+          <rect x="1" y="1" width="22" height="22" rx="2.5" fill="#3178C6" />
+          <text
+            x="12.5"
+            y="19"
+            font-size="11"
+            font-weight="700"
+            fill="#fff"
+            text-anchor="middle"
+            font-family="Arial, sans-serif"
+          >
+            TS
+          </text>
+        </symbol>
+        <symbol id="lg-tailwind" viewBox="0 0 24 24">
+          <path
+            fill="#38BDF8"
+            d="M12 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.2 1.600.9 2.300 1.600C13.700 10.600 15 12 18 12c3.200 0 5.200-1.600 6-4.800-1.200 1.600-2.600 2.200-4.200 1.800-.9-.2-1.600-.9-2.300-1.600C16.300 6.200 15 4.800 12 4.800ZM6 12c-3.200 0-5.200 1.600-6 4.800 1.200-1.600 2.600-2.200 4.200-1.800.9.200 1.600.900 2.300 1.600 1.200 1.200 2.500 2.600 5.500 2.600 3.200 0 5.200-1.600 6-4.800-1.200 1.600-2.600 2.200-4.200 1.800-.9-.2-1.600-.9-2.300-1.600C10.300 13.400 9 12 6 12Z"
+          />
+        </symbol>
+        <symbol id="lg-node" viewBox="0 0 24 24">
+          <path d="M12 1.5l9 5.2v10.6l-9 5.2-9-5.2V6.7Z" fill="#5FA04E" />
+          <text
+            x="12"
+            y="15.500"
+            font-size="8"
+            font-weight="700"
+            fill="#fff"
+            text-anchor="middle"
+            font-family="Arial, sans-serif"
+          >
+            JS
+          </text>
+        </symbol>
+        <symbol id="lg-express" viewBox="0 0 24 24">
+          <rect
+            x="1"
+            y="1"
+            width="22"
+            height="22"
+            rx="3"
+            fill="#fff"
+            stroke="#222"
+            stroke-width="1.5"
+          />
+          <text
+            x="12"
+            y="16"
+            font-size="11"
+            font-weight="700"
+            fill="#222"
+            text-anchor="middle"
+            font-family="Arial, sans-serif"
+          >
+            ex
+          </text>
+        </symbol>
+        <symbol id="lg-mongo" viewBox="0 0 24 24">
+          <path
+            d="M12 1.500c3.200 3.600 5.500 7.200 5.500 11.200 0 3.600-2.300 6.300-5.500 7.800-3.200-1.500-5.500-4.200-5.500-7.800 0-4 2.300-7.600 5.500-11.200Z"
+            fill="#47A248"
+          />
+          <path d="M12 6v14" stroke="#cfe8cd" stroke-width="1" />
+          <path d="M12 20.500V23" stroke="#8b6f47" stroke-width="1.500" />
+        </symbol>
+        <symbol id="lg-vercel" viewBox="0 0 24 24">
+          <path d="M12 3l10.500 18H1.500Z" fill="#111" />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="page" id="page">
+      <!-- NEW: the doodle image layer (shows only when /hero-doodles.webp exists) -->
+      <div class="paper-image" aria-hidden="true"></div>
+
+      <!-- OLD: SVG sketch, used only as a fallback until the image is added -->
+      <svg
+        class="paper-fallback"
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <pattern
+            id="pencil-hatch"
+            width="5"
+            height="5"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(27)"
+          >
+            <path d="M0 0v5" stroke="currentColor" stroke-width=".75" />
+          </pattern>
+          <filter id="pencil-wobble" x="-2%" y="-2%" width="104%" height="104%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency=".06"
+              numOctaves="3"
+              seed="8"
+              result="grain"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="grain"
+              scale="3.6"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+          <pattern
+            id="story-sketch"
+            width="640"
+            height="480"
+            patternUnits="userSpaceOnUse"
+            patternTransform="scale(.95)"
+          >
+            <g
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <g transform="translate(2 8) rotate(-3) scale(1)">
+                <path d="M16 4h98q6 0 6 6v62H10V10q0-6 6-6Z" />
+                <path d="M20 10h90v54H20Z" />
+                <path d="M0 78h130l-9 13H9Z" />
+                <path d="M50 82h30" />
+                <path
+                  d="M28 20h26M34 29h40M34 38h24M28 47h34M28 56h16"
+                  stroke-width="1.2"
+                />
+              </g>
+              <text
+                transform="translate(150 66) rotate(4)"
+                font-size="58"
+                font-family="monospace"
+                font-weight="700"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                { }
+              </text>
+              <g transform="translate(268 2) rotate(2) scale(1)">
+                <path d="M8 6h100q8 0 8 8v72q0 8-8 8H8q-8 0-8-8V14q0-8 8-8Z" />
+                <path
+                  d="M14 14h88q4 0 4 4v62q0 4-4 4H14q-4 0-4-4V18q0-4 4-4Z"
+                />
+                <path d="M22 30l14 9-14 9M44 50h26" stroke-width="1.4" />
+                <path d="M38 94h40l8 12H30Z" />
+                <path d="M22 106h72" />
+                <circle cx="100" cy="88" r="2.5" />
+              </g>
+              <g transform="translate(394 10) rotate(-2) scale(1)">
+                <path d="M4 2h112q4 0 4 4v76q0 4-4 4H4q-4 0-4-4V6q0-4 4-4Z" />
+                <path d="M0 18h120" />
+                <circle cx="10" cy="10" r="2.6" />
+                <circle cx="20" cy="10" r="2.6" />
+                <circle cx="30" cy="10" r="2.6" />
+                <path
+                  d="M10 30l9 7-9 7M26 44h34M10 58h60M10 70h40"
+                  stroke-width="1.3"
+                />
+                <path d="M58 64h7v9h-7Z" />
+              </g>
+              <g transform="translate(522 10) rotate(4) scale(1)">
+                <path d="M8 22h52v42q0 18-26 18T8 64Z" />
+                <path d="M60 32h8q14 0 14 15t-14 15h-8" />
+                <path
+                  d="M22 4q-9 8 0 14M34 2q-9 9 0 16M46 4q-9 8 0 14"
+                  stroke-width="1.3"
+                />
+                <path d="M0 90h70" />
+                <path
+                  d="M22 40l-6 8 6 8M46 40l6 8-6 8M38 38l-6 20"
+                  stroke-width="1.2"
+                />
+              </g>
+              <g transform="translate(6 120) rotate(3) scale(1)">
+                <circle cx="14" cy="12" r="7" />
+                <circle cx="14" cy="50" r="7" />
+                <circle cx="14" cy="88" r="7" />
+                <circle cx="62" cy="30" r="7" />
+                <path d="M14 19v24M14 57v24M20 46q38 0 42-9" />
+                <path d="M78 12h18M78 30h28M26 88h30" stroke-width="1.3" />
+              </g>
+              <g transform="translate(120 124) rotate(-4) scale(1)">
+                <path
+                  d="M45 30q-14 0-14 18v12q0 18 14 18t14-18V48q0-18-14-18Z"
+                />
+                <path d="M37 30q0-12 8-12t8 12" />
+                <path
+                  d="M40 20l-6-8M50 20l6-8M31 42l-14-6M31 58H15M31 72l-14 8M59 42l14-6M59 58h14M59 72l14 8M45 36v42"
+                  stroke-width="1.4"
+                />
+                <circle cx="92" cy="30" r="14" />
+                <path d="M102 40l12 14" />
+              </g>
+              <g transform="translate(246 132) rotate(2) scale(1)">
+                <path d="M6 4h138q6 0 6 6v46q0 6-6 6H6q-6 0-6-6V10q0-6 6-6Z" />
+                <path d="M8.0 10h9v8h-9Z" stroke-width="1.1" />
+                <path d="M19.4 10h9v8h-9Z" stroke-width="1.1" />
+                <path d="M30.8 10h9v8h-9Z" stroke-width="1.1" />
+                <path d="M42.2 10h9v8h-9Z" stroke-width="1.1" />
+                <path d="M53.6 10h9v8h-9Z" stroke-width="1.1" />
+                <path d="M65.0 10h9v8h-9Z" stroke-width="1.1" />
+                <path d="M76.4 10h9v8h-9Z" stroke-width="1.1" />
+                <path d="M87.8 10h9v8h-9Z" stroke-width="1.1" />
+                <path d="M99.2 10h9v8h-9Z" stroke-width="1.1" />
+                <path d="M110.6 10h9v8h-9Z" stroke-width="1.1" />
+                <path d="M122.0 10h9v8h-9Z" stroke-width="1.1" />
+                <path d="M133.4 10h9v8h-9Z" stroke-width="1.1" />
+                <path d="M8.0 21h9v8h-9Z" stroke-width="1.1" />
+                <path d="M19.4 21h9v8h-9Z" stroke-width="1.1" />
+                <path d="M30.8 21h9v8h-9Z" stroke-width="1.1" />
+                <path d="M42.2 21h9v8h-9Z" stroke-width="1.1" />
+                <path d="M53.6 21h9v8h-9Z" stroke-width="1.1" />
+                <path d="M65.0 21h9v8h-9Z" stroke-width="1.1" />
+                <path d="M76.4 21h9v8h-9Z" stroke-width="1.1" />
+                <path d="M87.8 21h9v8h-9Z" stroke-width="1.1" />
+                <path d="M99.2 21h9v8h-9Z" stroke-width="1.1" />
+                <path d="M110.6 21h9v8h-9Z" stroke-width="1.1" />
+                <path d="M122.0 21h9v8h-9Z" stroke-width="1.1" />
+                <path d="M133.4 21h9v8h-9Z" stroke-width="1.1" />
+                <path d="M8.0 32h9v8h-9Z" stroke-width="1.1" />
+                <path d="M19.4 32h9v8h-9Z" stroke-width="1.1" />
+                <path d="M30.8 32h9v8h-9Z" stroke-width="1.1" />
+                <path d="M42.2 32h9v8h-9Z" stroke-width="1.1" />
+                <path d="M53.6 32h9v8h-9Z" stroke-width="1.1" />
+                <path d="M65.0 32h9v8h-9Z" stroke-width="1.1" />
+                <path d="M76.4 32h9v8h-9Z" stroke-width="1.1" />
+                <path d="M87.8 32h9v8h-9Z" stroke-width="1.1" />
+                <path d="M99.2 32h9v8h-9Z" stroke-width="1.1" />
+                <path d="M110.6 32h9v8h-9Z" stroke-width="1.1" />
+                <path d="M122.0 32h9v8h-9Z" stroke-width="1.1" />
+                <path d="M133.4 32h9v8h-9Z" stroke-width="1.1" />
+                <path d="M30 43h70v8H30Z" stroke-width="1.1" />
+              </g>
+              <g transform="translate(408 118) rotate(-3) scale(1)">
+                <path d="M10 62Q4 8 50 6q46-2 40 56" />
+                <path d="M14 54q-12 2-10 20t16 18l10-6-6-34Z" />
+                <path d="M86 52q12 0 14 18t-12 22l-12-5-4-30Z" />
+                <path d="M60 94q10 12 20 4t24 8" stroke-width="1.2" />
+              </g>
+              <g transform="translate(526 126) rotate(5) scale(1)">
+                <path d="M4 4h60l14 14v58H4Z" />
+                <path d="M18 4v22h40V4" />
+                <path d="M46 8v14" />
+                <path d="M14 76V50h52v26" />
+                <path d="M22 58h36M22 66h28" stroke-width="1.2" />
+              </g>
+              <g transform="translate(2 238) rotate(-3) scale(1)">
+                <path
+                  d="M26 66q-22 0-22-18t20-20q4-20 28-20t30 20q22 0 22 20t-22 18Z"
+                />
+                <path d="M52 58V36M42 46l10-10 10 10" />
+              </g>
+              <g transform="translate(116 232) rotate(3) scale(1)">
+                <ellipse cx="34" cy="14" rx="28" ry="9" />
+                <path d="M6 14v52q0 9 28 9t28-9V14" />
+                <path d="M6 32q0 9 28 9t28-9M6 50q0 9 28 9t28-9" />
+              </g>
+              <g transform="translate(196 228) rotate(-2) scale(1)">
+                <path d="M20 26q0-20 20-20t20 20v34q0 22-20 22T20 60Z" />
+                <path d="M40 6v30M20 36h40" />
+                <path d="M40 82q0 16-24 10T4 108" stroke-width="1.3" />
+              </g>
+              <text
+                transform="translate(282 284) rotate(-4)"
+                font-size="50"
+                font-family="monospace"
+                font-weight="700"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                &lt;/&gt;
+              </text>
+              <g transform="translate(392 228) rotate(4) scale(1)">
+                <rect x="4" y="2" width="52" height="96" rx="9" />
+                <path d="M22 10h16M26 90h8" />
+                <path d="M14 28l8 6-8 6M28 44h18" stroke-width="1.3" />
+                <path d="M14 58h32M14 68h24" stroke-width="1.2" />
+              </g>
+              <g transform="translate(462 240) rotate(-5) scale(1)">
+                <path
+                  d="M14 54q-10-26 18-26 4-22 24-20t14 22q-4 8-14 10 22 4 22 20 0 22-34 22T14 54Z"
+                />
+                <circle cx="54" cy="22" r="2" />
+                <path d="M66 20l16 4-14 8" />
+                <path d="M30 56q12 12 30 0" stroke-width="1.2" />
+              </g>
+              <g transform="translate(556 254) rotate(8) scale(1)">
+                <rect x="0" y="4" width="26" height="14" />
+                <path d="M26 11h20q10 0 10 10v16" />
+                <path d="M6 8v6M12 8v6" />
+              </g>
+              <g transform="translate(6 350) rotate(-3) scale(1)">
+                <rect x="18" y="18" width="52" height="52" />
+                <rect x="30" y="30" width="28" height="28" />
+                <path d="M38 44h12M44 38v12" stroke-width="1.2" />
+                <path d="M26 6v12M26 70v12M6 26h12M70 26h12" />
+                <path d="M38 6v12M38 70v12M6 38h12M70 38h12" />
+                <path d="M50 6v12M50 70v12M6 50h12M70 50h12" />
+                <path d="M62 6v12M62 70v12M6 62h12M70 62h12" />
+              </g>
+              <g transform="translate(98 344) rotate(3) scale(1)">
+                <rect x="4" y="2" width="72" height="26" />
+                <circle cx="14" cy="15" r="3" />
+                <path d="M26 15h40" stroke-width="1.2" />
+                <rect x="4" y="34" width="72" height="26" />
+                <circle cx="14" cy="47" r="3" />
+                <path d="M26 47h40" stroke-width="1.2" />
+                <rect x="4" y="66" width="72" height="26" />
+                <circle cx="14" cy="79" r="3" />
+                <path d="M26 79h40" stroke-width="1.2" />
+              </g>
+              <g transform="translate(194 342) rotate(-5) scale(1)">
+                <path d="M32 78q-20-12-20-34a24 24 0 1 1 48 0q0 22-20 34Z" />
+                <path d="M24 88h16M26 96h12" />
+                <path d="M32 40v18M26 46l6-6 6 6" stroke-width="1.2" />
+                <path d="M32 2v6M6 12l5 4M58 12l-5 4" />
+              </g>
+              <g transform="translate(272 352) rotate(2) scale(1)">
+                <path d="M4 34q36-34 72 0M16 46q24-22 48 0M28 58q12-10 24 0" />
+                <circle cx="40" cy="70" r="3" />
+              </g>
+              <g transform="translate(366 366) rotate(0) scale(1)">
+                <circle cx="22" cy="22" r="13" />
+                <circle cx="22" cy="22" r="5" />
+                <path d="M35.0 22.0L41.0 22.0" stroke-width="3" />
+                <path d="M31.2 31.2L35.4 35.4" stroke-width="3" />
+                <path d="M22.0 35.0L22.0 41.0" stroke-width="3" />
+                <path d="M12.8 31.2L8.6 35.4" stroke-width="3" />
+                <path d="M9.0 22.0L3.0 22.0" stroke-width="3" />
+                <path d="M12.8 12.8L8.6 8.6" stroke-width="3" />
+                <path d="M22.0 9.0L22.0 3.0" stroke-width="3" />
+                <path d="M31.2 12.8L35.4 8.6" stroke-width="3" />
+              </g>
+              <g transform="translate(424 346) rotate(-4) scale(1)">
+                <path d="M4 4h70v70H4Z" />
+                <path d="M74 54l-18 20h18Z" />
+                <path
+                  d="M12 18l6 6 10-12M36 18h28M12 36l6 6 10-12M36 36h24M12 54h16"
+                  stroke-width="1.3"
+                />
+              </g>
+              <g transform="translate(516 342) rotate(3) scale(1)">
+                <path d="M6 4h96v92H6Z" />
+                <path d="M14 4v92" />
+                <path
+                  d="M24 14h70v18H24Z M24 40h30v24H24Z M60 40h34v10H60Z M60 56h34v8H60Z M24 72h70v14H24Z"
+                  stroke-width="1.3"
+                />
+                <circle cx="6" cy="12" r="2.6" />
+                <circle cx="6" cy="25" r="2.6" />
+                <circle cx="6" cy="38" r="2.6" />
+                <circle cx="6" cy="51" r="2.6" />
+                <circle cx="6" cy="64" r="2.6" />
+                <circle cx="6" cy="77" r="2.6" />
+                <circle cx="6" cy="90" r="2.6" />
+              </g>
+              <text
+                transform="translate(14 466) rotate(-2)"
+                font-size="26"
+                font-family="monospace"
+                font-weight="700"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.3"
+              >
+                0110 1001
+              </text>
+              <g transform="translate(170 452) rotate(6) scale(1)">
+                <path d="M0 6l10-6h48v12H10Z M52 0v12M10 0v12" />
+              </g>
+              <g transform="translate(220 436) rotate(0) scale(1)">
+                <path d="M0 0v36l9-9 8 16 8-4-8-16 13-1Z" />
+              </g>
+              <text
+                transform="translate(262 470) rotate(2)"
+                font-size="28"
+                font-family="monospace"
+                font-weight="700"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+              >
+                &gt;_
+              </text>
+              <text
+                transform="translate(330 472) rotate(-3)"
+                font-size="24"
+                font-family="monospace"
+                font-weight="700"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.3"
+              >
+                fn()
+              </text>
+              <g transform="translate(416 444) rotate(-6) scale(1)">
+                <path d="M0 10q10-14 22 0t22 0q6-4 10-12m-10 12l-6 10" />
+              </g>
+              <text
+                transform="translate(500 470) rotate(3)"
+                font-size="26"
+                font-family="monospace"
+                font-weight="700"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.3"
+              >
+                git
+              </text>
+              <text
+                transform="translate(570 466) rotate(-5)"
+                font-size="26"
+                font-family="monospace"
+                font-weight="700"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.3"
+              >
+                =&gt;
+              </text>
+              <g transform="translate(135 108) rotate(0) scale(1)">
+                <path
+                  d="M0-8v16M-8 0h16M-5-5l10 10M-5 5l10-10"
+                  stroke-width="1.2"
+                />
+              </g>
+              <g transform="translate(258 116) rotate(0) scale(1)">
+                <path
+                  d="M0-8v16M-8 0h16M-5-5l10 10M-5 5l10-10"
+                  stroke-width="1.2"
+                />
+              </g>
+              <g transform="translate(388 108) rotate(0) scale(1)">
+                <path
+                  d="M0-8v16M-8 0h16M-5-5l10 10M-5 5l10-10"
+                  stroke-width="1.2"
+                />
+              </g>
+              <g transform="translate(512 112) rotate(0) scale(1)">
+                <path
+                  d="M0-8v16M-8 0h16M-5-5l10 10M-5 5l10-10"
+                  stroke-width="1.2"
+                />
+              </g>
+              <g transform="translate(112 228) rotate(0) scale(1)">
+                <path
+                  d="M0-8v16M-8 0h16M-5-5l10 10M-5 5l10-10"
+                  stroke-width="1.2"
+                />
+              </g>
+              <g transform="translate(188 334) rotate(0) scale(1)">
+                <path
+                  d="M0-8v16M-8 0h16M-5-5l10 10M-5 5l10-10"
+                  stroke-width="1.2"
+                />
+              </g>
+              <g transform="translate(352 226) rotate(0) scale(1)">
+                <path
+                  d="M0-8v16M-8 0h16M-5-5l10 10M-5 5l10-10"
+                  stroke-width="1.2"
+                />
+              </g>
+              <g transform="translate(450 336) rotate(0) scale(1)">
+                <path
+                  d="M0-8v16M-8 0h16M-5-5l10 10M-5 5l10-10"
+                  stroke-width="1.2"
+                />
+              </g>
+              <g transform="translate(605 336) rotate(0) scale(1)">
+                <path
+                  d="M0-8v16M-8 0h16M-5-5l10 10M-5 5l10-10"
+                  stroke-width="1.2"
+                />
+              </g>
+              <g transform="translate(100 445) rotate(0) scale(1)">
+                <path
+                  d="M0-8v16M-8 0h16M-5-5l10 10M-5 5l10-10"
+                  stroke-width="1.2"
+                />
+              </g>
+              <g transform="translate(380 446) rotate(0) scale(1)">
+                <path
+                  d="M0-8v16M-8 0h16M-5-5l10 10M-5 5l10-10"
+                  stroke-width="1.2"
+                />
+              </g>
+              <g transform="translate(612 100) rotate(0) scale(1)">
+                <path
+                  d="M0-8v16M-8 0h16M-5-5l10 10M-5 5l10-10"
+                  stroke-width="1.2"
+                />
+              </g>
+              <g transform="translate(8 230) rotate(0) scale(1)">
+                <path
+                  d="M0-8v16M-8 0h16M-5-5l10 10M-5 5l10-10"
+                  stroke-width="1.2"
+                />
+              </g>
+              <g transform="translate(582 40) rotate(0) scale(1)">
+                <path
+                  d="M0-8v16M-8 0h16M-5-5l10 10M-5 5l10-10"
+                  stroke-width="1.2"
+                />
+              </g>
+              <g transform="translate(584 196) rotate(0) scale(0.6)">
+                <path d="M0 6l10-6h48v12H10Z M52 0v12M10 0v12" />
+              </g>
+              <g transform="translate(560 330) rotate(20) scale(0.7)">
+                <path d="M0 6l10-6h48v12H10Z M52 0v12M10 0v12" />
+              </g>
+              <g transform="translate(300 332) rotate(-15) scale(0.6)">
+                <path d="M0 10q10-14 22 0t22 0q6-4 10-12m-10 12l-6 10" />
+              </g>
+              <g transform="translate(232 100) rotate(0) scale(0.5)">
+                <path d="M0 10q10-14 22 0t22 0q6-4 10-12m-10 12l-6 10" />
+              </g>
+            </g>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#story-sketch)" />
+      </svg>
+
+      <header class="site-header">
+        <button class="menu-toggle" id="menu-toggle" type="button"
+          aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Connect and appearance">
+          <button class="nav-link" id="copy-email" type="button">
+            <span id="copy-label">Copy email</span>
+          </button>
+          <a
+            class="nav-link"
+            href="https://github.com/krisnokumarghosh"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+          <a
+            class="nav-link"
+            href="https://www.linkedin.com/in/krisno-kumar-ghosh/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn</a
+          >
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to dark theme"
+          >
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z" />
+            </svg>
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"
+              />
+            </svg>
+            <span id="theme-label">Dark mode</span>
+          </button>
+        </nav>
+      </header>
+      <main class="hero" id="profile">
+        <div class="hero-content">
+          <h1><span>I'm Krisno</span><span>Kumar Ghosh</span></h1>
+          <p class="role">Software Engineer</p>
+          <p class="bio">
+            I build thoughtful web experiences, from the interface
+            <span
+              class="frame"
+              role="img"
+              aria-label="React"
+              title="React"
+              style="--r: -6deg"
+              ><svg viewBox="0 0 64 76" aria-hidden="true">
+                <path
+                  d="M32 3L12 18M32 3L52 18"
+                  stroke="#4a4a4a"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+                <circle
+                  cx="32"
+                  cy="3"
+                  r="2.4"
+                  fill="#fff"
+                  stroke="#4a4a4a"
+                  stroke-width="1.2"
+                />
+                <rect
+                  x="6"
+                  y="16"
+                  width="52"
+                  height="56"
+                  rx="3"
+                  fill="#b8571f"
+                  stroke="#2a1608"
+                  stroke-width="2"
+                />
+                <rect
+                  x="12"
+                  y="22"
+                  width="40"
+                  height="44"
+                  fill="#f7efdc"
+                  stroke="#2a1608"
+                  stroke-width="1.5"
+                />
+                <use
+                  href="#lg-react"
+                  x="18"
+                  y="30"
+                  width="28"
+                  height="28"
+                /></svg></span
+            ><span
+              class="frame"
+              role="img"
+              aria-label="Next.js"
+              title="Next.js"
+              style="--r: 5deg"
+              ><svg viewBox="0 0 64 76" aria-hidden="true">
+                <path
+                  d="M32 3L12 18M32 3L52 18"
+                  stroke="#4a4a4a"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+                <circle
+                  cx="32"
+                  cy="3"
+                  r="2.4"
+                  fill="#fff"
+                  stroke="#4a4a4a"
+                  stroke-width="1.2"
+                />
+                <rect
+                  x="6"
+                  y="16"
+                  width="52"
+                  height="56"
+                  rx="3"
+                  fill="#b8571f"
+                  stroke="#2a1608"
+                  stroke-width="2"
+                />
+                <rect
+                  x="12"
+                  y="22"
+                  width="40"
+                  height="44"
+                  fill="#f7efdc"
+                  stroke="#2a1608"
+                  stroke-width="1.5"
+                />
+                <use
+                  href="#lg-next"
+                  x="18"
+                  y="30"
+                  width="28"
+                  height="28"
+                /></svg></span
+            ><span
+              class="frame"
+              role="img"
+              aria-label="TypeScript"
+              title="TypeScript"
+              style="--r: -4deg"
+              ><svg viewBox="0 0 64 76" aria-hidden="true">
+                <path
+                  d="M32 3L12 18M32 3L52 18"
+                  stroke="#4a4a4a"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+                <circle
+                  cx="32"
+                  cy="3"
+                  r="2.4"
+                  fill="#fff"
+                  stroke="#4a4a4a"
+                  stroke-width="1.2"
+                />
+                <rect
+                  x="6"
+                  y="16"
+                  width="52"
+                  height="56"
+                  rx="3"
+                  fill="#b8571f"
+                  stroke="#2a1608"
+                  stroke-width="2"
+                />
+                <rect
+                  x="12"
+                  y="22"
+                  width="40"
+                  height="44"
+                  fill="#f7efdc"
+                  stroke="#2a1608"
+                  stroke-width="1.5"
+                />
+                <use
+                  href="#lg-ts"
+                  x="18"
+                  y="30"
+                  width="28"
+                  height="28"
+                /></svg></span
+            ><span
+              class="frame"
+              role="img"
+              aria-label="Tailwind CSS"
+              title="Tailwind CSS"
+              style="--r: 6deg"
+              ><svg viewBox="0 0 64 76" aria-hidden="true">
+                <path
+                  d="M32 3L12 18M32 3L52 18"
+                  stroke="#4a4a4a"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+                <circle
+                  cx="32"
+                  cy="3"
+                  r="2.4"
+                  fill="#fff"
+                  stroke="#4a4a4a"
+                  stroke-width="1.2"
+                />
+                <rect
+                  x="6"
+                  y="16"
+                  width="52"
+                  height="56"
+                  rx="3"
+                  fill="#b8571f"
+                  stroke="#2a1608"
+                  stroke-width="2"
+                />
+                <rect
+                  x="12"
+                  y="22"
+                  width="40"
+                  height="44"
+                  fill="#f7efdc"
+                  stroke="#2a1608"
+                  stroke-width="1.5"
+                />
+                <use
+                  href="#lg-tailwind"
+                  x="18"
+                  y="30"
+                  width="28"
+                  height="28"
+                /></svg
+            ></span>
+            to the database
+            <span
+              class="frame"
+              role="img"
+              aria-label="Node.js"
+              title="Node.js"
+              style="--r: 5deg"
+              ><svg viewBox="0 0 64 76" aria-hidden="true">
+                <path
+                  d="M32 3L12 18M32 3L52 18"
+                  stroke="#4a4a4a"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+                <circle
+                  cx="32"
+                  cy="3"
+                  r="2.4"
+                  fill="#fff"
+                  stroke="#4a4a4a"
+                  stroke-width="1.2"
+                />
+                <rect
+                  x="6"
+                  y="16"
+                  width="52"
+                  height="56"
+                  rx="3"
+                  fill="#b8571f"
+                  stroke="#2a1608"
+                  stroke-width="2"
+                />
+                <rect
+                  x="12"
+                  y="22"
+                  width="40"
+                  height="44"
+                  fill="#f7efdc"
+                  stroke="#2a1608"
+                  stroke-width="1.5"
+                />
+                <use
+                  href="#lg-node"
+                  x="18"
+                  y="30"
+                  width="28"
+                  height="28"
+                /></svg></span
+            ><span
+              class="frame"
+              role="img"
+              aria-label="Express"
+              title="Express"
+              style="--r: -5deg"
+              ><svg viewBox="0 0 64 76" aria-hidden="true">
+                <path
+                  d="M32 3L12 18M32 3L52 18"
+                  stroke="#4a4a4a"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+                <circle
+                  cx="32"
+                  cy="3"
+                  r="2.4"
+                  fill="#fff"
+                  stroke="#4a4a4a"
+                  stroke-width="1.2"
+                />
+                <rect
+                  x="6"
+                  y="16"
+                  width="52"
+                  height="56"
+                  rx="3"
+                  fill="#b8571f"
+                  stroke="#2a1608"
+                  stroke-width="2"
+                />
+                <rect
+                  x="12"
+                  y="22"
+                  width="40"
+                  height="44"
+                  fill="#f7efdc"
+                  stroke="#2a1608"
+                  stroke-width="1.5"
+                />
+                <use
+                  href="#lg-express"
+                  x="18"
+                  y="30"
+                  width="28"
+                  height="28"
+                /></svg></span
+            ><span
+              class="frame"
+              role="img"
+              aria-label="MongoDB"
+              title="MongoDB"
+              style="--r: 4deg"
+              ><svg viewBox="0 0 64 76" aria-hidden="true">
+                <path
+                  d="M32 3L12 18M32 3L52 18"
+                  stroke="#4a4a4a"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+                <circle
+                  cx="32"
+                  cy="3"
+                  r="2.4"
+                  fill="#fff"
+                  stroke="#4a4a4a"
+                  stroke-width="1.2"
+                />
+                <rect
+                  x="6"
+                  y="16"
+                  width="52"
+                  height="56"
+                  rx="3"
+                  fill="#b8571f"
+                  stroke="#2a1608"
+                  stroke-width="2"
+                />
+                <rect
+                  x="12"
+                  y="22"
+                  width="40"
+                  height="44"
+                  fill="#f7efdc"
+                  stroke="#2a1608"
+                  stroke-width="1.5"
+                />
+                <use
+                  href="#lg-mongo"
+                  x="18"
+                  y="30"
+                  width="28"
+                  height="28"
+                /></svg></span
+            >, shipped on
+            <span
+              class="frame"
+              role="img"
+              aria-label="Vercel"
+              title="Vercel"
+              style="--r: -6deg"
+              ><svg viewBox="0 0 64 76" aria-hidden="true">
+                <path
+                  d="M32 3L12 18M32 3L52 18"
+                  stroke="#4a4a4a"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+                <circle
+                  cx="32"
+                  cy="3"
+                  r="2.4"
+                  fill="#fff"
+                  stroke="#4a4a4a"
+                  stroke-width="1.2"
+                />
+                <rect
+                  x="6"
+                  y="16"
+                  width="52"
+                  height="56"
+                  rx="3"
+                  fill="#b8571f"
+                  stroke="#2a1608"
+                  stroke-width="2"
+                />
+                <rect
+                  x="12"
+                  y="22"
+                  width="40"
+                  height="44"
+                  fill="#f7efdc"
+                  stroke="#2a1608"
+                  stroke-width="1.5"
+                />
+                <use
+                  href="#lg-vercel"
+                  x="18"
+                  y="30"
+                  width="28"
+                  height="28"
+                /></svg></span
+            >. I enjoy turning complex ideas into simple, dependable products.
+          </p>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+      // NEW: show the doodle image only if the file really exists.
+      // If /hero-doodles.webp is missing, the old SVG sketch stays as a fallback.
+      (function () {
+        const img = new Image();
+        img.onload = () =>
+          document.getElementById("page").classList.add("has-image");
+        img.src = "/hero-doodles.webp";
+      })();
+
+      const root = document.documentElement;
+      const themeButton = document.getElementById("theme-toggle");
+      const themeLabel = document.getElementById("theme-label");
+      const header = document.querySelector(".site-header");
+      const menuButton = document.getElementById("menu-toggle");
+      const navigation = document.getElementById("site-nav");
+      const brand = header.querySelector(".brand");
+      const mobileLayout = matchMedia("(max-width: 48rem)");
+      let menuOpen = false;
+
+      function setMenuOpen(open, restoreFocus = true) {
+        menuOpen = open;
+        header.classList.toggle("is-open", open);
+        document.body.classList.toggle("menu-open", open);
+        menuButton.setAttribute("aria-expanded", String(open));
+        menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        if (open) navigation.querySelector("button, a")?.focus();
+        else if (restoreFocus && mobileLayout.matches) menuButton.focus();
+      }
+      menuButton.addEventListener("click", () => setMenuOpen(!menuOpen));
+      brand.addEventListener("click", () => {
+        if (menuOpen) setMenuOpen(false, false);
+      });
+      navigation.addEventListener("click", (event) => {
+        if (menuOpen && event.target.closest("a, #copy-email")) setMenuOpen(false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (!menuOpen) return;
+        if (event.key === "Escape") {
+          event.preventDefault();
+          setMenuOpen(false);
+        } else if (event.key === "Tab") {
+          const controls = [brand, menuButton, ...navigation.querySelectorAll("button, a")];
+          const first = controls[0];
+          const last = controls[controls.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+      mobileLayout.addEventListener("change", (event) => {
+        if (!event.matches && menuOpen) setMenuOpen(false, false);
+      });
+      const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+      function readTheme() {
+        try {
+          return localStorage.getItem("profile-theme");
+        } catch {
+          return null;
+        }
+      }
+      function applyTheme(theme) {
+        root.dataset.theme = theme;
+        const dark = theme === "dark";
+        themeLabel.textContent = dark ? "Light mode" : "Dark mode";
+        themeButton.setAttribute(
+          "aria-label",
+          dark ? "Switch to light theme" : "Switch to dark theme",
+        );
+      }
+      function toggleTheme() {
+        const theme = root.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme(theme);
+        try {
+          localStorage.setItem("profile-theme", theme);
+        } catch {
+          /* Storage may be unavailable. */
+        }
+      }
+      applyTheme(root.dataset.theme);
+      themeButton.addEventListener("click", toggleTheme);
+      systemTheme.addEventListener("change", (event) => {
+        if (!readTheme()) applyTheme(event.matches ? "dark" : "light");
+      });
+      document.addEventListener("keydown", (event) => {
+        if (
+          event.key.toLowerCase() !== "t" ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.altKey ||
+          event.repeat ||
+          event.target.closest?.("input, textarea, select, [contenteditable]")
+        )
+          return;
+        toggleTheme();
+      });
+      const email = "hello@example.com";
+      const toast = document.getElementById("toast");
+      const copyLabel = document.getElementById("copy-label");
+      let toastTimer, copyTimer;
+      function showToast(message) {
+        toast.textContent = message;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.textContent = "";
+        }, 2000);
+      }
+      function fallbackCopy(value) {
+        const previousFocus = document.activeElement;
+        const field = document.createElement("textarea");
+        field.value = value;
+        field.setAttribute("aria-hidden", "true");
+        field.tabIndex = -1;
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        try {
+          if (!document.execCommand("copy")) throw new Error("Copy failed");
+        } finally {
+          field.remove();
+          previousFocus?.focus();
+        }
+      }
+      document
+        .getElementById("copy-email")
+        .addEventListener("click", async () => {
+          try {
+            try {
+              if (!navigator.clipboard)
+                throw new Error("Clipboard unavailable");
+              await navigator.clipboard.writeText(email);
+            } catch {
+              fallbackCopy(email);
+            }
+            copyLabel.textContent = "Copied \u2713";
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => {
+              copyLabel.textContent = "Copy email";
+            }, 2000);
+            showToast("Email copied");
+          } catch {
+            showToast("Unable to copy email");
+          }
+        });
+    </script>
+  </body>
+</html>
